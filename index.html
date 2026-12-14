@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A letter for Dad</title>
+<meta name="claude:search" content="A Christmas letter inside a tappable envelope. Tap the wax seal to open it, read the handwritten-style letter, then answer the question at the end. Looks like a kraft paper envelope with a red wax seal on a dark green background.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12301f; --bg2:#0b1f14;
+  --kraft:#c9a46c; --kraft-dark:#b08a52; --kraft-flap:#d6b27b;
+  --seal:#a3141e; --seal-hi:#c42a35;
+  --paper:#fbf8f1; --ink:#2b2a33; --ink-soft:#5c5a66;
+  --btn:#a3141e; --btn-text:#fff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --paper:#f1ede2; }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;min-height:100%;
+  background:radial-gradient(ellipse at 50% 30%,var(--bg) 0%,var(--bg2) 100%);
+  font-family:"Kalam","Segoe Print","Comic Sans MS",cursive;
+  color:var(--ink);overflow-x:hidden;
+}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stage{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+
+/* Envelope */
+.env-wrap{text-align:center;transition:opacity .6s ease,transform .6s ease}
+.env-wrap.gone{opacity:0;transform:translateY(40px) scale(.95);pointer-events:none;position:absolute}
+.envelope{
+  position:relative;width:min(88vw,380px);aspect-ratio:3/2;margin:0 auto;cursor:pointer;
+  perspective:900px;border:0;background:none;padding:0;display:block;
+  filter:drop-shadow(0 18px 24px rgba(0,0,0,.45));
+}
+.envelope:focus-visible{outline:3px solid #fff;outline-offset:8px;border-radius:6px}
+.env-body{position:absolute;inset:0;background:var(--kraft);border-radius:6px;overflow:hidden}
+.env-body::before,.env-body::after{content:"";position:absolute;bottom:0;width:100%;height:100%}
+.env-body::before{background:linear-gradient(to top right,var(--kraft-dark) 49.5%,transparent 50%) 0 0/50% 100% no-repeat}
+.env-body::after{background:linear-gradient(to top left,var(--kraft-dark) 49.5%,transparent 50%) 100% 0/50% 100% no-repeat}
+.env-front{position:absolute;inset:0;border-radius:6px;overflow:hidden;
+  background:linear-gradient(to top,var(--kraft) 0%,var(--kraft) 100%);
+  clip-path:polygon(0 100%,50% 48%,100% 100%,100% 100%,0 100%)}
+.flap{
+  position:absolute;top:0;left:0;width:100%;height:60%;transform-origin:top;
+  transition:transform .8s cubic-bezier(.5,0,.2,1),z-index 0s .4s;z-index:3;
+  background:var(--kraft-flap);clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+.seal{
+  position:absolute;left:50%;top:60%;width:64px;height:64px;margin:-32px 0 0 -32px;z-index:4;
+  border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--seal-hi),var(--seal) 65%);
+  box-shadow:0 3px 8px rgba(0,0,0,.4),inset 0 -3px 5px rgba(0,0,0,.25);
+  display:flex;align-items:center;justify-content:center;color:#f6d9d9;font-size:28px;
+  transition:opacity .3s ease,transform .3s ease;
+}
+.envelope.open .seal{opacity:0;transform:scale(.6)}
+.to{position:absolute;left:0;right:0;bottom:12%;z-index:2;font-size:clamp(18px,5vw,24px);color:#4a3a22;font-weight:700}
+.hint{margin-top:26px;color:#e8e2d0;font-size:18px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+
+/* Letter */
+.letter-wrap{display:none;width:min(94vw,560px);padding:24px 0 48px}
+.letter-wrap.show{display:block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(70px) scale(.94)}to{opacity:1;transform:none}}
+.letter{
+  background:var(--paper);border-radius:4px;padding:clamp(22px,6vw,44px);
+  box-shadow:0 20px 40px rgba(0,0,0,.45);
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,rgba(120,140,170,.18) 33px,rgba(120,140,170,.18) 34px);
+  background-position:0 14px;
+}
+.letter p{margin:0 0 17px;font-size:clamp(17px,4.4vw,20px);line-height:34px;font-weight:400;color:var(--ink)}
+.letter .greet{font-weight:700}
+.letter .sign{margin-top:8px;font-weight:700}
+.q{margin-top:28px;padding-top:20px;border-top:2px dashed rgba(163,20,30,.35);text-align:center}
+.q h2{font-size:clamp(22px,6vw,28px);margin:0 0 4px;line-height:1.3}
+.q .or{font-size:clamp(20px,5.4vw,24px);color:var(--ink-soft);margin:0 0 18px}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btns button{
+  font:inherit;font-weight:700;font-size:22px;min-width:120px;padding:10px 28px;border-radius:999px;border:0;
+  background:var(--btn);color:var(--btn-text);cursor:pointer;box-shadow:0 4px 0 #6c0d14;
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.btns button:hover{transform:translateY(-2px)}
+.btns button:active{transform:translateY(3px);box-shadow:0 1px 0 #6c0d14}
+.btns button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.done{display:none;text-align:center;animation:rise .6s ease both}
+.done.show{display:block}
+.done .big{font-size:clamp(26px,7vw,34px);font-weight:700;margin:0 0 6px}
+.done .small{font-size:19px;color:var(--ink-soft);margin:0}
+.confetti{position:fixed;top:-12px;z-index:5;width:10px;height:14px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01s!important}
+}
+</style>
+</head>
+<body>
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
+<main class="stage">
+  <div class="env-wrap" id="envWrap">
+    <button class="envelope" id="envelope" aria-label="Open the envelope">
+      <div class="env-body"></div>
+      <div class="flap"></div>
+      <div class="env-front"></div>
+      <div class="to">For: Dad</div>
+      <div class="seal" aria-hidden="true">&#10084;</div>
+    </button>
+    <div class="hint">Tap the envelope</div>
+  </div>
+
+  <div class="letter-wrap" id="letterWrap">
+    <article class="letter">
+      <p class="greet">Dear Dad,</p>
+      <p>I don't know if you're surprised na ako ang nakabunot sayo o inaasahan mo na hahaha, I was planning to send you a hoodie pero kilala kita mag no no ka o mag wawag as an answer, ang pangit kabonding hahahaha.</p>
+      <p>Pero in this letter is also a question.<br>So you have to answer yes or no ha. Wag kang ano.</p>
+      <p>4 months ago, when I met you, you were the reddest red flag I have ever met! Anak ka ng tinapa! I mean you just had a break up then meron ka ng bago tapos sasabihin mo pa gustong gusto mo.. Alam mo ang sarap mo ng ibuhol sa flag pole then and there sa call hahahaha but despite that I noticed something different na lagi ko namang sinasabi sayo.. You're not the kind of person who cares about what people thinks about you and that's one of the nicest things I admire.. You're careful yet carefree in some way that sometimes I wonder, Can I even do that?Can a person be that way? Then we get to know each other.. And I'm wrong in a way.. You're careful but you try to be carefree.. You're still a virgo but you tend to lessen the perfectionist side of you and something in that made me realize one thing.. You're trying to enjoy life even in some way you're exhausted too.. Kala mo di halata? Hahaahaha not to me.. But anyways.. Aside from saying thank you.. Please know that ill always admire you with or without relationship.. I'll always be one of your supporters magusap man tayo o hindi.. And if God let things happen and I get to see you happy one day with some other person.. Remember I'll be rooting for you here and even in afterlife.. I don't regret my choices Dad. Not now not ever. Merry Christmas.</p>
+
+      <div class="q" id="question">
+        <h2>Papadala ko na hoodie ha?</h2>
+        <p class="or">Oo o Oo?</p>
+        <div class="btns">
+          <button type="button" class="answer">Oo</button>
+          <button type="button" class="answer">Oo</button>
+        </div>
+      </div>
+
+      <div class="done" id="done">
+        <p class="big">Yay! Sabi ko na eh &#127876;</p>
+        <p class="small">Papadala ko na ang hoodie.</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<script>
+(function(){
+  var env=document.getElementById('envelope'),
+      wrap=document.getElementById('envWrap'),
+      lw=document.getElementById('letterWrap');
+
+  env.addEventListener('click',function(){
+    if(env.classList.contains('open'))return;
+    env.classList.add('open');
+    setTimeout(function(){wrap.classList.add('gone')},1100);
+    setTimeout(function(){lw.classList.add('show');window.scrollTo(0,0)},1500);
+  });
+
+  var colors=['#a3141e','#e6b422','#2e8b57','#f4f1ea','#d9534f','#5bc0de'];
+  function confetti(){
+    for(var i=0;i<70;i++){
+      var c=document.createElement('div');
+      c.className='confetti';
+      c.style.left=Math.random()*100+'vw';
+      c.style.background=colors[i%colors.length];
+      c.style.animationDuration=(2+Math.random()*2.5)+'s';
+      c.style.animationDelay=(Math.random()*.6)+'s';
+      c.style.transform='rotate('+Math.random()*360+'deg)';
+      document.body.appendChild(c);
+      setTimeout((function(el){return function(){el.remove()}})(c),5500);
+    }
+  }
+  var answers=document.querySelectorAll('.answer');
+  for(var i=0;i<answers.length;i++){
+    answers[i].addEventListener('click',function(){
+      document.getElementById('question').style.display='none';
+      document.getElementById('done').classList.add('show');
+      confetti();
+    });
+  }
+
+  /* falling snow */
+  var cv=document.getElementById('snow'),ctx=cv.getContext('2d'),flakes=[],W,H;
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+  size();addEventListener('resize',size);
+  for(var k=0;k<60;k++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.2,s:.3+Math.random()*.8,d:Math.random()*6});
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tick(){
+    ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(255,255,255,.75)';
+    flakes.forEach(function(f){
+      f.y+=f.s;f.d+=.01;f.x+=Math.sin(f.d)*.4;
+      if(f.y>H){f.y=-4;f.x=Math.random()*W}
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();
+    });
+    if(!reduce)requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
